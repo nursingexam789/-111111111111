@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบการพยาบาลเด็กและวัยรุ่น ชุดที่ 4 (40 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f3e8ff; /* Purple background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #e9d5ff; /* Purple border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f3e8ff;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c084fc;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-purple-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">การพยาบาลเด็กฯ</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-purple-100 opacity-90">ชุดที่ 4 (40 ข้อ)</span>
+                        <span class="bg-purple-500 text-[10px] px-2 py-0.5 rounded-full border border-purple-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-purple-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-purple-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">40</span>
+                </div>
+            </div>
+            <div class="w-full bg-purple-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-purple-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-purple-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-purple-200">
+                    <svg class="w-12 h-12 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-purple-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาล<br><span class="text-purple-600 text-2xl font-bold">เด็กและวัยรุ่น ชุด 4</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 40 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-purple-600 text-white font-bold rounded-2xl hover:bg-purple-700 transition-all shadow-xl shadow-purple-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- LINE Contact -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition-transform hover:scale-105 cursor-pointer">
+                    <div class="bg-[#06C755] p-1 rounded-md">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.365 9.517c.127 0 .23.101.23.226v5.122c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579zm-4.14 0c.127 0 .23.101.23.226v5.122c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V11.23h-1.127v3.635c0 .124-.103.226-.23.226h-1.579c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579c.127 0 .23.101.23.226v1.168h1.127V9.743c0-.125.103-.226.23-.226h1.579zm-6.208 0c.127 0 .23.101.23.226v3.743h1.579c.127 0 .23.102.23.226v1.153c0 .124-.103.226-.23.226H7.438c-.127 0-.23-.102-.23-.226V9.743c0-.125.103-.226.23-.226h1.579zm13.435 5.563v-5.122c0-.98-.797-1.777-1.777-1.777h-1.579c-.98 0-1.777.797-1.777 1.777v1.168h-1.127V9.743c0-.98-.797-1.777-1.777 1.777h3.158c.98 0 1.777-.797 1.777-1.777v-1.153h1.127v1.153c0 .98.797 1.777 1.777 1.777h1.579c.98 0 1.777-.797 1.777-1.777v-3.635h1.127v3.635c0 .98.797 1.777 1.777 1.777h1.579c.98 0 1.777-.797 1.777-1.777zM24 10.314C24 4.943 18.615 0 12 0S0 4.943 0 10.314c0 4.807 4.27 8.842 10.035 9.423.391.083.923.258 1.058.589.12.29.081.746.039 1.15l-.171 1.027c-.052.312-.252 1.22.108 1.666.36.444 1.026.161 1.442-.113l6.044-3.953c1.558-.946 2.682-2.393 3.32-4.048C23.279 14.394 24 12.44 24 10.314z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[13px] font-bold text-slate-700">@263qoizl</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-purple-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-purple-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 border border-purple-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-purple-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-purple-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-purple-600 text-purple-600 font-bold rounded-xl hover:bg-purple-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 transition-all shadow-md shadow-purple-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
+                    <span class="text-purple-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-blue-200 pb-2">
+                        <div class="bg-blue-100 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-blue-800 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-700 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-purple-600 text-white font-medium hover:bg-purple-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-purple-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "เด็กอายุ 2 ปี สามารถเตะฟุตบอล ถอดเสื้อคอกลม เรียกชื่อสัตว์ รับประทานอาหารได้เอง เปิดหนังสือทีละหลายหน้า จงประเมินพัฒนาการของเด็ก",
+                choices: [
+                    { id: 1, text: "พัฒนาการด้านภาษาล่าช้า" },
+                    { id: 2, text: "พัฒนาการกล้ามเนื้อมัดเล็กล่าช้า" },
+                    { id: 3, text: "พัฒนาการกล้ามเนื้อมัดใหญ่ล่าช้า" },
+                    { id: 4, text: "พัฒนาการด้านสังคมการช่วยเหลือตนเองล่าช้า" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>พัฒนาการกล้ามเนื้อมัดเล็กล่าช้า<br><br>เหตุผล: เด็ก 2 ปี สามารถ เตะฟุตบอล ถอดเสื้อคอกลม เรียกชื่อสัตว์ได้ รับประทานอาหารได้เอง เปิดหนังสือทีละหน้า พัฒนาการด้านกล้ามเนื้อมัดเล็กในเด็กรายนี้ล่าช้า"
+            },
+            {
+                id: 2,
+                text: "ทารกแรกเกิดน้ำหนัก 3,000 กรัม ส่วนสูง 50 เซนติเมตร ปัจจุบัน อายุ 8 ปี มีการเจริญเติบโตปกติ ควรมีน้ำหนักและส่วนสูงเท่าใด",
+                choices: [
+                    { id: 1, text: "น้ำหนัก 24 กิโลกรัม ส่วนสูง 125 เซนติเมตร" },
+                    { id: 2, text: "น้ำหนัก 24 กิโลกรัม ส่วนสูง 120 เซนติเมตร" },
+                    { id: 3, text: "น้ำหนัก 25.5 กิโลกรัม ส่วนสูง 120 เซนติเมตร" },
+                    { id: 4, text: "น้ำหนัก 25.5 กิโลกรัม ส่วนสูง 125 เซนติเมตร" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>น้ำหนัก 25.5 กิโลกรัม ส่วนสูง 125 เซนติเมตร<br><br>เหตุผล: เด็กอายุ 8 ปีใช้สูตรในการคำนวณน้ำหนักคือ (อายุ x 7) - 5 / 2 ดังนั้น น้ำหนักปกติของเด็กที่ควรจะเป็นคือ (8 x 7) - 5 / 2 = 25.5 kg. ส่วนสูงใช้สูตร (อายุ (ปี) x 6 + 77) ดังนั้นส่วนสูงของเด็กรายนี้คือ (8 x 6) + 77 = 125 เซนติเมตร"
+            },
+            {
+                id: 3,
+                text: "ทารกอายุ 10 เดือน เกาะเดินได้ หยิบของได้ด้วยหัวแม่มือและนิ้วชี้ พูดเลียนเสียงหม่ำๆ การส่งเสริมพัฒนาการเด็กข้อใดเหมาะสม",
+                choices: [
+                    { id: 1, text: "ให้เล่นเครื่องเขย่ามีเสียง" },
+                    { id: 2, text: "ให้เล่นของเล่นที่มีล้อลากจูง" },
+                    { id: 3, text: "หยอดบล็อกรูปทรงเรขาคณิต" },
+                    { id: 4, text: "เรียกชื่อเด็ก และคุยกับเด็กบ่อยๆ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>เรียกชื่อเด็ก และคุยกับเด็กบ่อยๆ<br><br>เหตุผล: เด็กอายุ 10 เดือน สามารถเกาะยืนได้ หยิบของได้ด้วยหัวแม่มือและนิ้วชี้ จะรู้จักชื่อตนเอง แต่ในเด็กรายนี้พูดเลียนเสียงหม่ำๆ ซึ่งมีพัฒนาการด้านภาษาเท่ากับเด็กอายุ 8 เดือน ดังนั้นเด็กจึงควรได้รับการส่งเสริมพัฒนาการทางด้านภาษาโดยการเรียกชื่อเด็ก และคุยกับเด็กบ่อยๆ"
+            },
+            {
+                id: 4,
+                text: "เด็กอายุ 3 ปี ปั่นจักรยาน 3 ล้อได้ ใช้กรรไกรตัดกระดาษได้ พูดเป็นประโยคได้ แต่งตัวเองโดยให้ผู้ปกครองปลดกระดุมช่วย การส่งเสริมพัฒนาการข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้อ่านหนังสือนิทาน" },
+                    { id: 2, text: "ให้ฝึกจับดินสอลากเส้นตรง" },
+                    { id: 3, text: "เล่นบทบาทสมมติกับเด็ก" },
+                    { id: 4, text: "ให้ผู้ปกครองชื่นชมเมื่อเด็กแต่งตัวเองได้" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ให้ผู้ปกครองชื่นชมเมื่อเด็กแต่งตัวเองได้<br><br>เหตุผล: เด็กอายุ 3 ปี สามารถปั่นจักรยาน 3 ล้อได้ ใช้กรรไกรตัดกระดาษได้ พูดเป็นประโยคได้ แต่งตัวเองโดยปลดกระดุมได้เอง ในเด็กรายนี้ให้ผู้ปกครองปลดกระดุมช่วยซึ่งมีพัฒนาการด้านการช่วยเหลือตนเองเท่ากับเด็ก 2 ปี จึงควรส่งเสริมโดยให้เด็กแต่งตัวโดยปลดกระดุมเองและเสริมแรงเด็กเมื่อเด็กทำได้ดี"
+            },
+            {
+                id: 5,
+                text: "เด็กอายุ 10 ปี ควรได้รับพลังงานวันละเท่าใด",
+                choices: [
+                    { id: 1, text: "1,650 กิโลแคลอรี่" },
+                    { id: 2, text: "1,750 กิโลแคลอรี่" },
+                    { id: 3, text: "1,850 กิโลแคลอรี่" },
+                    { id: 4, text: "1,950 กิโลแคลอรี่" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>1,750 กิโลแคลอรี่<br><br>เหตุผล: ในการคำนวณพลังงานเด็กประจำวันตามหลัก Holliday-Segar คือ 100 kcal/kg for the 1st 10 kg of wt, 50 Kcal/kg for the 2nd 10 kg of wt, and 20 Kcal/kg for the remaining wt. ในเด็กรายนี้ อายุ 10 ปี น้ำหนักที่ควรจะเป็นตามสูตร (อายุ x 7) - 5 / 2 คือ 32.5 kg ดังนั้นพลังงานที่เด็กควรจะได้รับคือ (100x10) + (50x10) + (12.5x20) = 1,750 กิโลแคลอรี่"
+            },
+            {
+                id: 6,
+                text: "เด็กอายุ 7 ปี มีอาการผอม ผิวแห้ง ผมเปราะแดง ตัวบวม พุงป่อง แพทย์วินิจฉัยเป็น Kwashiorkor การพยาบาลข้อใดไม่เหมาะสม",
+                choices: [
+                    { id: 1, text: "ป้องกันการติดเชื้อ" },
+                    { id: 2, text: "เสริมอาหารที่มีธาตุเหล็ก" },
+                    { id: 3, text: "ดูแลให้ได้รับน้ำและอิเลคโตรไลต์" },
+                    { id: 4, text: "ให้อาหารไขมันและคาร์โบไฮเดรทสูง" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ให้อาหารไขมันและคาร์โบไฮเดรทสูง<br><br>เหตุผล: Kwashiorkor คือ ภาวะที่เด็กขาดสารอาหารโปรตีน การพยาบาลผู้ป่วยโรคขาดโปรตีน คือ วันแรกควรให้อาหารที่ให้พลังงาน 25 Kcal/kg/day และโปรตีน 1 gm/kg/day โดยให้ปริมาณน้อยต่อครั้งแต่ให้บ่อยๆ เมื่อผู้ป่วยเด็กรับสารอาหารเหล่านี้ได้จึงค่อยๆเพิ่มขึ้นทุกวัน"
+            },
+            {
+                id: 7,
+                text: "เด็กอายุ 4 ปีน้ำหนัก 20 กิโลกรัม ส่วนสูง 91 เซนติเมตร ควรแนะนำมารดาให้อาหารอย่างไร",
+                choices: [
+                    { id: 1, text: "ลดอาหารไขมัน" },
+                    { id: 2, text: "เพิ่มอาหารโปรตีน" },
+                    { id: 3, text: "รับประทานอาหารตามปกติ" },
+                    { id: 4, text: "เพิ่มอาหารประเภทแป้งและน้ำตาล" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ลดอาหารไขมัน<br><br>เหตุผล: เด็กอายุ 4 ปีใช้สูตรในการคำนวณน้ำหนักคือ (อายุ x 2) + 8 = 16 kg ส่วนสูงใช้สูตร (อายุ x 6) + 77 = 91 cm เด็กรายมีส่วนสูงปกติ แต่มีน้ำหนักมากกว่าเกณฑ์ 4 kg เด็กจึงควรลดอาหารที่เพิ่มน้ำหนักคือไขมัน"
+            },
+            {
+                id: 8,
+                text: "เด็กหญิงอายุ 10 ปี น้ำหนัก 35 กิโลกรัม ส่วนสูง 124 เซนติเมตร อาหารที่เด็กควรได้รับเพิ่มคือข้อใด",
+                choices: [
+                    { id: 1, text: "เหล็ก" },
+                    { id: 2, text: "สังกะสี" },
+                    { id: 3, text: "แคลเซียม" },
+                    { id: 4, text: "ฟอสฟอรัส" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>แคลเซียม<br><br>เหตุผล: เด็กอายุ 10 ปี คำนวณน้ำหนักปกติได้ 32.5 kg ส่วนสูงปกติ 137 cm ในเด็กรายนี้น้ำหนักอยู่ในเกณฑ์ปกติ แต่ส่วนสูงต่ำกว่าเกณฑ์ 13 เซนติเมตร เด็กจึงควรได้รับอาหารที่มีแคลเซียมเพื่อเพิ่มความสูง"
+            },
+            {
+                id: 9,
+                text: "เด็กอายุ 4 ปี น้ำหนัก 13 กิโลกรัม มาโรงพยาบาลด้วยอาการตาไม่สู้แสง เคืองตา ลิ้นอักเสบ มีแผลบริเวณมุมปาก ผิวหนังอักเสบ อาหารในข้อใดเหมาะสมสำหรับเด็ก",
+                choices: [
+                    { id: 1, text: "ข้าวกล้อง ไข่" },
+                    { id: 2, text: "ปลาทะเล ผักใบเขียว" },
+                    { id: 3, text: "เครื่องในสัตว์ ผักสด" },
+                    { id: 4, text: "เนื้อสัตว์ ผลไม้สีเหลืองจัด" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>เครื่องในสัตว์ ผักสด<br><br>เหตุผล: อาการตาไม่สู้แสง เคืองตา ลิ้นอักเสบ มีแผลบริเวณมุมปาก ผิวหนังอักเสบ เป็นอาการของการขาดวิตามินบี 2 ดังนั้นจึงควรส่งเสริมให้เด็กได้รับสารอาหารที่มี วิตามินบี 2 ซึ่งมีในเครื่องในสัตว์ ผักสด"
+            },
+            {
+                id: 10,
+                text: "เด็กอายุ 6 ปี เคยได้รับวัคซีนครั้งเดียวเมื่อแรกเกิด หลังจากนั้นไม่เคยได้รับอีกเลย มาครั้งนี้จะให้วัคซีนในข้อใด",
+                choices: [
+                    { id: 1, text: "dT HBV OPV MMR" },
+                    { id: 2, text: "DPT-HB OPV MMR" },
+                    { id: 3, text: "dT HBV OPV IPV MMR" },
+                    { id: 4, text: "DPT-HB OPV IPV MMR" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>DPT-HB OPV IPV MMR<br><br>เหตุผล: เด็กอายุ 6 ปี เคยได้รับวัคซีนครั้งเดียวเมื่อแรกเกิด นั่นคือเด็กได้รับวัคซีน BCG และ HBV เมื่อเด็กมาครั้งที่ 2 ควรได้รับ DPT-HB OPV IPV MMR"
+            },
+            {
+                id: 11,
+                text: "ทารกแรกเกิด น้ำหนัก 3,000 กรัม มารดามีผลเลือด HBsAg และ HBeAg ให้ผลบวก ทารกควรได้รับวัคซีนในข้อใด",
+                choices: [
+                    { id: 1, text: "HBV" },
+                    { id: 2, text: "BCG HBV" },
+                    { id: 3, text: "HBV HBIG" },
+                    { id: 4, text: "BCG HBV HBIG" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>BCG HBV HBIG<br><br>เหตุผล: ทารกแรกเกิดทุกรายจะได้รับ BCG ในทารกรายนี้ทารกที่มารดาติดเชื้อมี HBs Ag และ HBe Ag ให้ผลบวกต้องให้ทั้ง HBV และ HBIG ภายใน 12 ชั่วโมง เพราะการที่ HBe Ag ได้ผลบวก แสดงมารดาอยู่ในระยะ active infection"
+            },
+            {
+                id: 12,
+                text: "เด็กอายุ 22 ปี เมื่อ 2 สัปดาห์ก่อน ป่วยเป็นไข้เลือดออก ได้รับเลือด 2 ถุง วันนี้มารับวัคซีน MMR ตามนัด ควรปฏิบัติอย่างไร",
+                choices: [
+                    { id: 1, text: "ให้วัคซีนตามปกติ" },
+                    { id: 2, text: "ให้เฉพาะวัคซีน DPT งด OPV" },
+                    { id: 3, text: "เลื่อนการให้วัคซีน ออกไปอีก 1 เดือน" },
+                    { id: 4, text: "เลื่อนการให้วัคซีนออกไปอีก 3 เดือน" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>เลื่อนการให้วัคซีนออกไปอีก 3 เดือน<br><br>เหตุผล: เด็กที่มีประวัติการได้รับเลือดหรือผลิตภัณฑ์ของเลือดมาต้องเลื่อนการได้รับวัคซีนออกไปไม่ต่ำกว่า 3 เดือน เพราะการได้รับเลือดหรือผลิตภัณฑ์ของเลือดจะทำให้ร่างกายสร้างแอนติบอดี้ขึ้นมา ถ้าให้วัคซีนก่อน 3 เดือน แอนติบอดี้จะมีผลต่อวัคซีนทำให้มีประสิทธิภาพของวัคซีนลดลงหรือไม่ได้ผล"
+            },
+            {
+                id: 13,
+                text: "เด็กอายุ 6 ปี ได้รับวัคซีนตามวัย มีสมาชิกในครอบครัวเป็นโรคคอตีบ ควรปฏิบัติอย่างไร",
+                choices: [
+                    { id: 1, text: "ไม่ต้องให้วัคซีน" },
+                    { id: 2, text: "ให้เด็กรับวัคซีน T" },
+                    { id: 3, text: "ให้เด็กรับวัคซีน DTP" },
+                    { id: 4, text: "ให้รับการรักษาด้วยยาปฏิชีวนะ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ไม่ต้องให้วัคซีน<br><br>เหตุผล: วิธีการป้องกันที่ดีที่สุดคือ การฉีดวัคซีน (แบบ DTP หรือ dT) ซึ่งถ้าเคยได้รับวัคซีนมาก่อนแล้วนั้น ควรมีการฉีดกระตุ้นทุก 10 ปี แต่ถ้าไม่เคยได้รับวัคซีนมาก่อน ให้เริ่มรับการฉีดวัคซีนทันที ในเด็กรายนี้ได้รับวัคซีนตามวัยจึงมีภูมิคุ้มกันต่อโรคคอตีบ จึงไม่จำเป็นต้องรับวัคซีนเพิ่ม"
+            },
+            {
+                id: 14,
+                text: "เด็กอายุ 10 ปี ได้รับวัคซีนตามวัย ถูกตะปูเป็นสนิมตำเท้า แผลลึกประมาณ 0.3 เซนติเมตร ควรปฏิบัติอย่างไร",
+                choices: [
+                    { id: 1, text: "ล้างแผล" },
+                    { id: 2, text: "ล้างแผล ให้ tetanus toxoid" },
+                    { id: 3, text: "ล้างแผล ให้ tetanus antitoxin" },
+                    { id: 4, text: "ล้างแผล ให้ tetanus toxoid และ tetanus antitoxin" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ล้างแผล<br><br>เหตุผล: เด็กที่ได้รับวัคซีนป้องกันบาดทะยัก ครบตามกำหนดและการได้วัคซีนครั้งสุดท้ายไม่เกิน 5 ปี ไม่จำเป็นต้องให้วัคซีนซ้ำ เด็กที่ได้รับวัคซีนตามวัยจะได้รับ DTP ครั้งสุดท้ายเมื่ออายุ 4-5 ปี แต่ลักษณะแผลสกปรก ไม่ลึกจึงควรทำแผล"
+            },
+            {
+                id: 15,
+                text: "หลักการของ Family-centered care ข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้คำแนะนำเกี่ยวกับแผนการรักษา" },
+                    { id: 2, text: "ให้ความรู้เกี่ยวกับพยาธิสภาพของโรค" },
+                    { id: 3, text: "ให้การช่วยเหลือครอบครัวด้านค่าใช้จ่าย" },
+                    { id: 4, text: "ให้ครอบครัวมีสัมพันธภาพกับทีมสุขภาพ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ให้ครอบครัวมีสัมพันธภาพกับทีมสุขภาพ<br><br>เหตุผล: หลักการของ Family-centered care คือการให้ครอบครัวมีส่วนร่วมในการวางแผนการดูแลผู้ป่วยร่วมกับทีมสุขภาพ รวมทั้งการส่งเสริมให้ครอบครัวมีศักยภาพในการดูแลตนเองได้ และส่งเสริมให้ครอบครัวมีสัมพันธภาพกับทีมสุขภาพ"
+            },
+            {
+                id: 16,
+                text: "เด็กอายุ 4 ปี เมื่อเข้ารับการรักษาในโรงพยาบาลนานหลายสัปดาห์ มารดาไม่ค่อยมาเยี่ยม ทำให้เด็กมีอาการซึม ไม่พูดคุยกับใคร ไม่ยอมปฏิบัติกิจวัตรประจำวัน บางวันปัสสาวะรดที่นอน ควรให้การดูแลเด็กรายนี้อย่างไร",
+                choices: [
+                    { id: 1, text: "ให้เล่นกับเพื่อนข้างเตียง" },
+                    { id: 2, text: "หาของเล่นที่เด็กชอบมาให้" },
+                    { id: 3, text: "บอกเด็กว่าเดี๋ยวแม่จะกลับมา" },
+                    { id: 4, text: "ฝึกให้เด็กทำกิจวัตรประจำวันด้วยตนเอง" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ฝึกให้เด็กทำกิจวัตรประจำวันด้วยตนเอง<br><br>เหตุผล: ลักษณะของพฤติกรรม separate anxiety ของเด็กเป็นระยะที่ 2 Despair ซึมเศร้า และเฉยเมย บางครั้งมีพฤติกรรมถดถอย และไม่ปฏิบัติกิจวัตรประจำวันที่เคยทำ จึงควรฝึกกิจวัตรที่เด็กเคยทำได้"
+            },
+            {
+                id: 17,
+                text: "เด็กอายุ 4 ปี เป็นโรคมะเร็งเม็ดเลือดขาว จะได้รับการเจาะหลัง การลดปวดที่เหมาะสมคือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้ของเล่นที่เด็กชอบ" },
+                    { id: 2, text: "ให้จับอุปกรณ์การเจาะก่อนทำ" },
+                    { id: 3, text: "อธิบายให้เด็กเข้าใจและร่วมมือ" },
+                    { id: 4, text: "กล่าวชมเชยเมื่อเด็กยอมเจาะไขกระดูก" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ให้ของเล่นที่เด็กชอบ<br><br>เหตุผล: การลดปวดในเด็กวัยก่อนเรียน ควรจะให้ของเล่นกับเด็กเพื่อเป็นการให้รางวัล จะทำให้เด็กให้ความร่วมมือในการทำหัตถการได้ดี ส่วนการอธิบาย ให้ดูหรือจับอุปกรณ์ และชมเชยเด็ก จะไม่ได้ผลในเด็กวัยก่อนเรียน"
+            },
+            {
+                id: 18,
+                text: "เด็กอายุ 8 ปี เป็นโรคปอดอักเสบ หายใจหอบ นอนพักรักษาในห้องผู้ป่วยหนัก (PICU) การพยาบาลที่ไม่เหมาะสมคือข้อใด",
+                choices: [
+                    { id: 1, text: "จัดให้มีผู้ดูแลประจำเตียง" },
+                    { id: 2, text: "ให้มารดาเข้าเยี่ยมเมื่อจำเป็น" },
+                    { id: 3, text: "ประเมินการรับรู้ วัน เวลา สถานที่ ของเด็ก" },
+                    { id: 4, text: "สังเกตอาการซึมเศร้า หูแว่ว หลงผิด ของเด็ก" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ให้มารดาเข้าเยี่ยมเมื่อจำเป็น<br><br>เหตุผล: ภาวะวิกฤตที่เด็กเข้ารับการรักษาในห้องผู้ป่วยหนัก เด็กจะมีความวิตกกังวลจากการแยกจาก กลัว และอาจจะเกิดภาวะ ICU syndrome ซึ่งเด็กอาจจะไม่รู้วัน เวลา สถานที่ หรือบางครั้งอาจมีอาการซึมเศร้า หูแว่ว หลงผิด ควรให้มารดาเข้าเยี่ยมสม่ำเสมอ และมีส่วนร่วมในการทำกิจกรรมการพยาบาลให้กับเด็ก"
+            },
+            {
+                id: 19,
+                text: "เด็กหญิงอายุ 14 ปี เป็นโรคมะเร็งหลังได้รับยาเคมีบำบัด มีอาการผมร่วงมาก การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    { id: 1, text: "การให้ข้อมูลที่ถูกต้อง" },
+                    { id: 2, text: "การปลอบใจ ให้กำลังใจ" },
+                    { id: 3, text: "การให้คำแนะนำแก้ไขปัญหา" },
+                    { id: 4, text: "การสร้างสัมพันธภาพกับเด็ก" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>การสร้างสัมพันธภาพกับเด็ก<br><br>เหตุผล: ผู้ป่วยที่มีปัญหาที่จะเกิดการเปลี่ยนแปลงของภาพลักษณ์ โดยเฉพาะในวัยรุ่น การพยาบาลที่เหมาะสมได้แก่ การสร้างสัมพันธภาพกับเด็กเพื่อให้เกิดความไว้วางใจ การให้ข้อมูลเกี่ยวกับการเจ็บป่วยที่ถูกต้อง การให้แนวทางในการแก้ปัญหาที่เกิดขึ้น"
+            },
+            {
+                id: 20,
+                text: "ขั้นตอนสุดท้ายของการพยาบาลผู้ป่วยเด็กและครอบครัวในระยะสุดท้ายข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "การตอบรับความรู้สึกของผู้ป่วยเด็กและครอบครัว" },
+                    { id: 2, text: "ให้ผู้ป่วยเด็กและครอบครัววางแผนการใช้เวลาที่มีอยู่" },
+                    { id: 3, text: "การให้ข้อมูลเกี่ยวกับการรักษาและความคาดหวังการรักษา" },
+                    { id: 4, text: "ประเมินการรับรู้เกี่ยวกับความเจ็บป่วยของเด็กและครอบครัว" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ให้ผู้ป่วยเด็กและครอบครัววางแผนการใช้เวลาที่มีอยู่<br><br>เหตุผล: การพยาบาลผู้ป่วยเด็กและครอบครัวในระยะสุดท้าย ในขั้นตอนสุดท้าย คือ ให้ผู้ป่วยเด็กและครอบครัววางแผนการใช้เวลาที่มีอยู่ ให้คุ้มค่ามากที่สุด ใช้เวลาในการอยู่ร่วมกันอย่างมีความสุข ให้ได้ทำในสิ่งที่ต้องการ"
+            },
+            {
+                id: 21,
+                text: "การป้องกันภาวะ ROP ในทารกคลอดก่อนกำหนดข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้ออกซิเจนชนิด cannula" },
+                    { id: 2, text: "ควบคุมค่า PaO2 ไม่ให้น้อยกว่า 80 mmHg" },
+                    { id: 3, text: "ควบคุมค่าอิ่มตัวของออกซิเจนไม่เกิน 95%" },
+                    { id: 4, text: "ไม่วางสายออกซิเจนจ่อบริเวณตาของทารก" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ควบคุมค่าอิ่มตัวของออกซิเจนไม่เกิน 95%<br><br>เหตุผล: การป้องกันภาวะ ROP ในทารกคลอดก่อนกำหนด ที่สำคัญ คือ การควบคุมระดับความอิ่มตัวของออกซิเจนในเลือด ไม่ให้มีค่าสูงเกินกว่า 95% หรือ ค่า PaO2 ในเลือด อยู่ระหว่าง 50-80 mmHg. และปรับค่า FIO2 ไม่เกิน 0.4"
+            },
+            {
+                id: 22,
+                text: "ทารกอายุครรภ์ 32 สัปดาห์ น้ำหนัก 1,400 กรัม มีอาการซึม V/S: T=36.9 C, HR=160 bpm, RR=60 bpm, O2 Saturation = 92%, DTX=38 mg/dl การพยาบาลข้อใดสำคัญที่สุด",
+                choices: [
+                    { id: 1, text: "ให้นมทันที" },
+                    { id: 2, text: "ให้ 10% D/W push" },
+                    { id: 3, text: "ให้ 15% dextrose push" },
+                    { id: 4, text: "ให้ 10% D/W drip ทางหลอดเลือดดำ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ให้ 10% D/W push<br><br>เหตุผล: ทารกมีภาวะ Hypoglycemia DTX = 38 mg/dl วิธีการช่วยเหลือ ในกรณีที่เกิดภาวะน้ำตาลต่ำแล้ว ให้รีบให้น้ำตาลทางหลอดเลือดดำทันที เพื่อให้ทารกได้รับน้ำตาลอย่างรวดเร็ว โดย ให้ 10% D/W push"
+            },
+            {
+                id: 23,
+                text: "ทารกอายุครรภ์ 30 สัปดาห์ น้ำหนัก 1,300 กรัม ได้รับนมทางสายยาง หลังคลอด 3 วัน มีอาการท้องอืด content ค้าง จำนวน 6 ml. เป็นนมกำลังย่อย จากจำนวน 10 ml. การพยาบาลข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้นมเพิ่ม 4 ml" },
+                    { id: 2, text: "ให้ลดนมลงครึ่งหนึ่ง" },
+                    { id: 3, text: "งดนมและรายงานแพทย์" },
+                    { id: 4, text: "คืน content และสังเกตนมค้างในมื้อถัดไป" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>คืน content และสังเกตนมค้างในมื้อถัดไป<br><br>เหตุผล: ทารกมี content ค้าง จำนวน 6 ml เกินครึ่งของจำนวนที่ได้รับ แต่ลักษณะของ content เป็น นมที่กำลังย่อย ซึ่งยังไม่ใช่ความผิดปกติของภาวะ NEC ดังนั้น ควรคืน content ก่อน และสังเกตนมค้างในมื้อถัดไป ถึงลักษณะ และปริมาณ"
+            },
+            {
+                id: 24,
+                text: "ทารกแรกเกิดอายุครรภ์ 30 สัปดาห์ น้ำหนัก 1,350 กรัม หลังคลอด มีอาการหายใจหอบ หน้าอกนุ่ม ใส่ท่อช่วยหายใจและเครื่องช่วยหายใจจนทารกอายุ 2 สัปดาห์ การป้องกันภาวะ BPD ข้อใดไม่ถูกต้อง",
+                choices: [
+                    { id: 1, text: "ดูดเสมหะทุก 2 ชั่วโมง" },
+                    { id: 2, text: "ควบคุมค่าอิ่มตัวของออกซิเจนไม่เกิน 95%" },
+                    { id: 3, text: "ควบคุมค่า PaO2 ระหว่าง 50-80 mmHg" },
+                    { id: 4, text: "ให้สารน้ำทางหลอดเลือดดำตามแผนการรักษา" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ดูดเสมหะทุก 2 ชั่วโมง<br><br>เหตุผล: การป้องกันภาวะ BPD ได้แก่ ดูดเสมหะเท่าที่จำเป็น เพื่อไม่ให้ระคายเคืองทางเดินหายใจ และป้องกันการติดเชื้อในระบบทางเดินหายใจ ป้องกันภาวะน้ำเกิน ป้องกันภาวะทุพโภชนาการ ควบคุมระดับความอิ่มตัวของออกซิเจนในเลือด ไม่ให้มีค่าสูงเกินกว่า 95% หรือ ค่า PaO2 ในเลือด อยู่ระหว่าง 50-80 mmHg."
+            },
+            {
+                id: 25,
+                text: "ทารกหลังคลอดเป็น meningomyelocele ก่อนการผ่าตัด การพยาบาลข้อใดเหมาะสม",
+                choices: [
+                    { id: 1, text: "จัดท่านอนหงายศีรษะสูง" },
+                    { id: 2, text: "ใส่สายสวนปัสสาวะค้างไว้" },
+                    { id: 3, text: "หุ้มบริเวณถุงด้วยผ้าก็อซซุบ NSS" },
+                    { id: 4, text: "ประเมินอาการทางระบบประสาท" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>หุ้มบริเวณถุงด้วยผ้าก็อซซุบ NSS<br><br>เหตุผล: ทารกที่เป็น meningomyelocele จะมีก้อนที่บริเวณส่วนหลัง ซึ่งเสี่ยงต่อการแตก และมีร่างกายส่วนที่ต่ำกว่า lesion เป็น paralysis การพยาบาลทารก ไม่ควรจัดให้นอนหงาย ให้หุ้มบริเวณถุงด้วยผ้าก็อซซุบ NSS และไม่จำเป็นต้องใส่สายสวนปัสสาวะค้างไว้ หากทารกอุจจาระ ปัสสาวะราด ให้เช็ดทำความสะอาดทันที"
+            },
+            {
+                id: 26,
+                text: "ทารกหลังคลอด มีภาวะ Esophageal atresia และ TE-fistula การพยาบาลหลังผ่าตัด 24 ชั่วโมงแรก ข้อใดไม่ถูกต้อง",
+                choices: [
+                    { id: 1, text: "งดน้ำและอาหาร" },
+                    { id: 2, text: "จัดท่านอนศีรษะสูง" },
+                    { id: 3, text: "ดูดเสมหะในช่องปาก" },
+                    { id: 4, text: "สายยางกระเพาะอาหารหลุดให้ใส่ใหม่" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>สายยางกระเพาะอาหารหลุดให้ใส่ใหม่<br><br>เหตุผล: ทารกหลังคลอด ที่มีภาวะ Esophageal atresia และ TE-fistula เป็นภาวะฉุกเฉินที่ต้องได้รับการผ่าตัดโดยเร็ว หลังผ่าตัด ทารกจะต้องงดน้ำอาหาร ดูดเสมหะในปากต่อเนื่องไม่ลึกจากที่กำหนดไว้ จัดท่าศีรษะสูง แต่หากสายยางกระเพาะอาหารหลุดไม่ควรใส่ใหม่ เพราะอาจจะทำให้สายยางแทงทะลุผ่านแผลเย็บของหลอดอาหาร"
+            },
+            {
+                id: 27,
+                text: "ทารก อายุ 1 เดือน มีภาวะ Down syndrome การพยาบาลข้อใดสำคัญที่สุด",
+                choices: [
+                    { id: 1, text: "ทำกายภาพบำบัด" },
+                    { id: 2, text: "กระตุ้นพัฒนาการ" },
+                    { id: 3, text: "ระวังการสำลักอาหาร" },
+                    { id: 4, text: "สังเกตหัวใจเต้นผิดปกติ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>กระตุ้นพัฒนาการ<br><br>เหตุผล: การพยาบาลทารก Down syndrome เป็นภาวะที่ไม่สามารถรักษาให้หายได้ ดังนั้น สิ่งที่สำคัญที่สุดคือการส่งเสริมและกระตุ้นพัฒนาการให้เด็กให้สามารถช่วยเหลือตนเองได้มากที่สุด ลดภาระแก่ครอบครัว"
+            },
+            {
+                id: 28,
+                text: "เด็กอายุ 9 ปี มีไข้ เบื่ออาหาร หลังใบหูถึงขากรรไกรข้างขวาบวมเล็กน้อย การพยาบาลข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ประคบอุ่นบริเวณที่บวม" },
+                    { id: 2, text: "ให้ดื่มน้ำผลไม้ที่มีรสเปรี้ยว" },
+                    { id: 3, text: "ให้กลั้วปากด้วยน้ำยาฆ่าเชื้อ" },
+                    { id: 4, text: "ให้รับประทานอาหารหรือดื่มน้ำหวานเย็นๆ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ประคบอุ่นบริเวณที่บวม<br><br>เหตุผล: โรคคางทูม (Mumps) เกิดจากเชื้อไวรัสชนิดหนึ่ง ทำให้มีอาการอักเสบของต่อมน้ำลายตรงบริเวณข้างหูและใต้คาง ใต้ขากรรไกร ทำให้เกิดอาการแก้มบวมหรือคางทูม<br>แนวทางการพยาบาล<br>1. ถ้ามีอาการปวดหรือมีไข้สูงให้กินยาพาราเซตามอล (Paracetamol)<br>2. ให้ใช้น้ำอุ่นจัดๆ หรือกระเป๋าน้ำร้อนประคบบริเวณที่เป็น<br>3. ในช่วงที่ขากรรไกรบวมหรือมีอาการปวดมาก อ้าปากลำบาก ผู้ป่วยควรรับประทานอาหารอ่อนๆ หรืออาหารที่เคี้ยวได้ง่าย<br>4. หลีกเลี่ยงการรับประทานอาหารรสเปรี้ยว เช่น น้ำส้ม น้ำมะนาว เพราะอาจทำให้มีอาการปวดมากขึ้น<br>5. ดื่มน้ำให้มากๆ บ้วนปากด้วยน้ำเกลือบ่อยๆ<br>6. พักผ่อนให้เพียงพอ"
+            },
+            {
+                id: 29,
+                text: "เด็กอายุ 4 ปี มีไข้ ไอแห้งๆ ปากแห้งแดง รับประทานอาหารได้ 2-3 คำ มีผื่นนูนแดงขึ้นที่หน้าผากและลำคอ ตรวจพบ Koplick's spot ที่กระพุ้งแก้ม การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    { id: 1, text: "แยกผู้ป่วย" },
+                    { id: 2, text: "เช็ดตัวลดไข้" },
+                    { id: 3, text: "ให้จิบน้ำหวานบ่อย ๆ" },
+                    { id: 4, text: "ให้อาหารอ่อนทีละน้อย" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>แยกผู้ป่วย<br><br>เหตุผล: โรคหัด อาการนำเริ่มต้นด้วยเด็กจะมีไข้สูง อาการงอแง กระสับกระส่าย ปวดตามตัว น้ำมูกไหล ตาจะแดงและแพ้แสง ไอแห้งๆ อาจตรวจพบผื่นแดงเล็กๆ ในปากเรียก Koplick'spot การติดต่อโดยคนใกล้ชิดได้สัมผัสกับเสมหะหรือน้ำลายของผู้ป่วยที่เกิดจากการไอหรือจามเชื้อที่อยู่ในอากาศ ติดต่อสู่คนอื่นได้ 2-4 ชั่วโมง<br>การพยาบาล<br>• ป้องกันการแพร่กระจายเชื้อสู่ผู้อื่นโดยแยกผู้ป่วย<br>• ตรวจวัดอุณหภูมิอย่างสม่ำเสมอ<br>• ให้ยาลดไข้ด้วย paracetamol หรือ ibuprofen ห้ามใช้ยา aspirin เช็ดตัวลดไข้<br>• กระตุ้นให้เด็กดื่มน้ำมากๆ อาจเป็นน้ำเปล่า น้ำหวาน หรือน้ำผลไม้ เพื่อป้องกันการขาดน้ำ<br>• ให้ยาปฏิชีวนะทันทีเมื่อมีการติดเชื้อ"
+            },
+            {
+                id: 30,
+                text: "เด็กอายุ 11 ปี มีไข้ เป็นก่อนมา 4 ชั่วโมง มารดาให้ประวัติว่า 3 วันก่อน มีไข้สูง ตรวจพบ Tourniquet test = +ve, Hct=40 vol%, WBC 4,500 cell/cu.mm. Platelets count = 100,000 cell/mm3 การพยาบาลในข้อใดสำคัญที่สุด",
+                choices: [
+                    { id: 1, text: "ให้สารน้ำทางหลอดเลือดดำ" },
+                    { id: 2, text: "ให้ยาลดไข้และเช็ดตัวลดไข้" },
+                    { id: 3, text: "ติดตามค่า Hct. ทุก 1-2 ชั่วโมง" },
+                    { id: 4, text: "ติดตามและวัดสัญญาณชีพ ทุก 1 ชั่วโมง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ให้ยาลดไข้และเช็ดตัวลดไข้<br><br>เหตุผล: โรคไข้เลือดออก (Hemorrhagic fever) ระยะไข้สูง จะมีไข้สูง เบื่ออาหาร อาเจียน ปวดศีรษะ ปวดท้อง ปวดเมื่อยกล้ามเนื้อ เจ็บคอ ในวันที่ 2-3 เด็กจะซึมลง หน้าแดง ผื่นนูนแดงหรือจุดเลือดออกบางรายมีเลือดกำเดาออก การทำ tourniquet test ให้ผลบวก ร่วมกับมีจุดเลือดออกเล็กๆ กระจายตามแขน ขา ลำตัว รักแร้ อาจมีเลือดกำเดาหรือเลือดออกตามไรฟัน อาจมีอาเจียนและถ่ายอุจจาระเป็นเลือดสีดำ (melena)<br>การรักษาพยาบาล<br>• ลดไข้ โดยเช็ดตัวลดไข้ให้ยา (ห้ามใช้ยาแอสไพริน) ให้ดื่มน้ำมาก<br>• ในรายที่มี Hct สูง เริ่มให้น้ำทางหลอดเลือดดำ"
+            },
+            {
+                id: 31,
+                text: "เด็กอายุ 3 ปี เป็นวัณโรคปอด ได้รับการรักษาด้วยยา isoniazid คำแนะนำในการสังเกตอาการข้างเคียง ของยาข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "มือสั่น เดินเซ" },
+                    { id: 2, text: "ถ่ายอุจจาระดำ" },
+                    { id: 3, text: "อาการตาตัวเหลือง" },
+                    { id: 4, text: "ริมฝีปากแห้งแตก มุมปากเปื่อย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>อาการตาตัวเหลือง<br><br>เหตุผล: อาการไม่พึงประสงค์จากยารักษาวัณโรค Isoniazid (ไอโซไนอะซิด)<br>1. ตับอักเสบจะตรวจพบว่าระดับเอนไซม์ทรานซ์อะมิเนส สูงขึ้น ซึ่งอาการแสดงของผู้ป่วยที่มีภาวะตับอักเสบได้แก่ อ่อนเพลีย คลื่นไส้ อาเจียน เบื่ออาหาร ตัวเหลือง และตาเหลือง เป็นต้น<br>2. อาการชาปลายประสาท แปรผันตามขนาดยาที่ได้รับ ซึ่งสามารถป้องกันการเกิดอาการชาปลายประสาทจากยาไอโซในอะชิดได้ด้วยการให้วิตามินบี 6 (Pyridoxine) ขนาด 15-50 มิลลิกรัมต่อวัน<br>3. อาการข้างเคียงต่อระบบผิวหนัง เช่น ผื่น (ร้อยละ 2) สิว ผิวหนังลอก<br>4. อาการข้างเคียงต่อระบบเลือด เช่น โลหิตจาง เม็ดเลือดขาวต่ำ<br>5. อาการข้างเคียงต่อระบบทางเดินอาหาร เช่น คลื่นไส้ อาเจียน ปวดท้อง ท้องเสีย"
+            },
+            {
+                id: 32,
+                text: "เด็กอายุ 14 ปี รูปร่างสูงโปร่ง ได้รับยาต้านไวรัส ผิวไม่แห้ง รับประทานอาหารได้ดี CD4 = 1,000 cell/mm3 ปัญหาทางการพยาบาลที่สำคัญคือข้อใด",
+                choices: [
+                    { id: 1, text: "เสี่ยงต่อการแพร่กระจายเชื้อ" },
+                    { id: 2, text: "เสี่ยงต่อการติดเชื้อฉวยโอกาส" },
+                    { id: 3, text: "เสี่ยงต่อการเกิดอาการข้างเคียงจากยาต้านไวรัส" },
+                    { id: 4, text: "เสี่ยงต่อการเปลี่ยนแปลงของผิวหนังจากการติดเชื้อ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>เสี่ยงต่อการแพร่กระจายเชื้อ<br><br>เหตุผล: โรคเอดส์ (Acquired Immunodeficiency Syndrome: AIDS) ระยะไม่มีอาการ (Asymptomatic HIV infection or CDC Category A : CD4 + > 500 cells/mm3) ไม่มีอาการใดๆ อาจมีต่อมน้ำเหลืองโตบ้าง ส่วนใหญ่จะอยู่ในระยะไม่มีอาการประมาณ 3-10 ปี CD4 + ยังคงสูงพอที่จะป้องกันโรคต่างๆ ได้ ขึ้นอยู่กับพฤติกรรมทางสุขภาพหลายประการ ได้แก่ ภาวะทุพโภชนาการ การดื่มแอลกอฮอล์ ยา สารเสพติด ความเครียดทางอารมณ์<br>การพยาบาล แนะนำให้ดูแลสุขภาพตนเองให้แข็งแรง โดยรับประทานอาหารมีประโยชน์ สะอาด เพียงพอกับความต้องการของร่างกาย ออกกำลังกายสม่ำเสมอ นอนหลับพักผ่อนเพียงพอ ทำจิตใจให้สบาย ไม่เครียด และให้กำลังใจผู้ติดเชื้อในเผชิญปัญหา และคำแนะนำการไม่แพร่กระจายเชื้อ โดยเฉพาะทางเพศสัมพันธ์"
+            },
+            {
+                id: 33,
+                text: "เด็กอายุ 2 เดือน น้ำหนัก 5 กิโลกรัม มีอาการถ่ายเหลว 7-8 ครั้ง ปากแห้ง กระหม่อมหน้านุ่ม ปัสสาวะ ออก 15 ml./ 8 hrs. เด็กป่วยรายนี้มี dehydration ระดับใด",
+                choices: [
+                    { id: 1, text: "Mild dehydration" },
+                    { id: 2, text: "Severe dehydration" },
+                    { id: 3, text: "Moderate dehydration" },
+                    { id: 4, text: "Moderate to severe dehydration" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>Severe dehydration<br><br>เหตุผล: การประเมินภาวะขาดน้ำมีหลักการประเมินดังนี้<br>• ขาดน้ำเล็กน้อย (mild dehydration) น้ำหนักตัวจะลดลงร้อยละ 3-5 อาการทั่วไปปกติ<br>• ขาดน้ำปานกลาง (moderate dehydration) น้ำหนักตัวจะลดลงร้อยละ 6-9 เด็กจะกระสับกระส่าย กระหม่อมหน้านุ่มเล็กน้อย กระหายน้ำ ตาลึก ชีพจรและการหายใจจะเร็ว ความดันโลหิตต่ำลง ปัสสาวะออกน้อยกว่า 1 ml/kg/hr Skin turgor 2 วินาที<br>• ขาดน้ำรุนแรง (severe dehydration) น้ำหนักตัวจะลดลงมากกว่าร้อยละ 10 เด็กจะง่วงซึม ไม่รู้สึกตัว กระหม่อมหน้านุ่มมาก กระหายน้ำมาก ตาแห้งลึกโหล ปากและลิ้นแห้ง ชีพจรเบาเร็ว การหายใจจะเร็วและลึก pulse pressure น้อยกว่า 20 mmHg. ปัสสาวะออกน้อยหรือไม่มี (น้อยกว่า 0.5-1 ml/kg/hr) Skin turgor มากกว่า 4 วินาที<br>signs ที่ชัดเจนของ severe dehydration ใน case นี้คือ ปัสสาวะออกน้อยกว่า 0.5 - 1 ml/kg/hr<br>เด็กหนัก 5 กิโลกรัม = 0.5 x 5 = 2.5 x 8 = 20 ml.<br>ผู้ป่วยมีภาวะ severe dehydration เนื่องจาก ปัสสาวะออกน้อยกว่า 20 ml."
+            },
+            {
+                id: 34,
+                text: "เด็กอายุ 3 ปี น้ำหนัก 14 กิโลกรัม มีถ่ายเหลว 3 ครั้ง อาเจียน 1 ครั้ง มีอาการกระหายน้ำและเยื่อบุปาก แห้ง เล็กน้อย การให้ ORS ข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้ ORS 280 ml. ดื่มหลังการถ่ายแต่ละครั้ง" },
+                    { id: 2, text: "ให้ ORS 14 ml. ดื่มหลังการอาเจียนแต่ละครั้ง" },
+                    { id: 3, text: "ให้ ORS 700 ml. จิบให้หมดภายใน 4 ชม.แรก" },
+                    { id: 4, text: "ให้ ORS 1,400 ml. จิบให้หมดภายใน 24 ชม.แรก" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ให้ ORS 700 ml. จิบให้หมดภายใน 4 ชม.แรก<br><br>เหตุผล: เด็กรายนี้มีอาการกระหายน้ำและเยื่อบุปากแห้งเล็กน้อย ประเมินได้ว่ามีภาวะขาดน้ำระดับเล็กน้อย ต้องรักษาภาวะขาดน้ำ ใน 4 ชั่วโมงแรกเป็นระยะทดแทนน้ำ ให้ ORS ปริมาณ 50 ml/kg จิบใน 4 ชม. เด็กรายนี้หนัก 14 kg x 50 = 700 ml ต่อมาเป็นระยะคงไว้ซึ่งความสมดุลย์ของสารน้ำและเกลือแร่ ให้ ORS 10 ml/kg หลังการถ่ายอุจจาระแต่ละครั้ง หรือ 2 ml/kg หลังการอาเจียนแต่ละครั้ง"
+            },
+            {
+                id: 35,
+                text: "เด็กอายุ 10 ปี มีอาการปวดท้องบริเวณใต้ลิ้นปี่บ่อยๆ คำแนะนำข้อใดไม่เหมาะสม",
+                choices: [
+                    { id: 1, text: "งดดื่มน้ำอัดลม" },
+                    { id: 2, text: "ไม่ใช้ยาลดไข้ที่มีแอสไพริน" },
+                    { id: 3, text: "รับประทานตรงอาหารเวลา" },
+                    { id: 4, text: "รับประทานอาหารว่างระหว่างมื้อ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>รับประทานอาหารว่างระหว่างมื้อ<br><br>เหตุผล: เด็กรายนี้เป็นโรคกระเพาะอาหารอักเสบ (Gastritis) จากอาการปวดท้องตำแหน่งกระเพาะอาหาร (ใต้ลิ้นปี่) คำแนะนำที่เหมาะสม คือ ผู้ป่วยควรหลีกเลี่ยงการใช้ยาแอสไพริน ยาต้านอักเสบที่ไม่ใช่ สเตียรอยด์ อาหารรสจัด เครื่องดื่มที่ผสมคาเฟอีน น้ำอัดลม แอลกอฮอล์ บุหรี่ รักษาสุขอนามัยพื้นฐาน (สุขบัญญัติแห่งชาติ) เพื่อป้องกันการติดเชื้อต่างๆซ้ำ และมีสุขนิสัยการรับประทานอาหารที่เหมาะสม รับประทานอาหารให้ตรงเวลา"
+            },
+            {
+                id: 36,
+                text: "การพยาบาลผู้ป่วยเด็กหลังผ่าตัดตกแต่งรูทวารหนักในช่วง 48 ชั่วโมงแรกข้อใดไม่ถูกต้อง",
+                choices: [
+                    { id: 1, text: "จัดให้นอนขาชิดกัน" },
+                    { id: 2, text: "เปิดกันให้แผลผ่าตัดแห้ง" },
+                    { id: 3, text: "ถ่างขยายรูทวารหนักวันละครั้ง" },
+                    { id: 4, text: "ซับทำความสะอาดแผลด้วย NSS" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ถ่างขยายรูทวารหนักวันละครั้ง<br><br>เหตุผล: การพยาบาลผู้ป่วยเด็กหลังผ่าตัดตกแต่งรูทวารหนักในช่วง 10 วันแรกหลังผ่าตัด จะต้องดูแลให้แผลผ่าตัดแห้งเสมอขับทำความสะอาดแผลด้วย NSS ทุกครั้งหลังการขับถ่ายเพื่อป้องกันแผลติดเชื้อ จัดท่าให้เด็กนอนขาสองข้างชิดกัน หรือในเด็กเล็กให้ผูกยึดขาสองข้างไว้ด้วยกันแล้วคลายทุก 1-2 ชม. เพื่อป้องกันแผลทวารหนักแยกแพทย์จะทำการถ่างขยายรูทวารหนักประมาณ 1-2 สัปดาห์หลังผ่าตัด"
+            },
+            {
+                id: 37,
+                text: "ทารกอายุ 1 เดือน มาด้วยอาการร้องเสียงแหลม ตัวเกร็ง ถ่ายอุจจาระมีมูกเลือด ท้องอืด คลำพบก้อนคล้ายไส้กรอกบริเวณท้อง การพยาบาลภายหลังงดน้ำและอาหารข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ใส่ NG tube" },
+                    { id: 2, text: "สวนล้างลำไส้" },
+                    { id: 3, text: "ใส่ Rectal tube" },
+                    { id: 4, text: "เก็บอุจจาระส่งเพาะเชื้อ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ใส่ NG tube<br><br>เหตุผล: เด็กรายนี้มีอาการแสดงของลำไส้กลืนกัน (Intussusception) การรักษามีทั้งการผ่าตัด การสวนแบเรี่ยมหรือสวนลมก็ได้ การดูแลเบื้องต้นจำเป็นต้องงดน้ำและอาหาร ใส่ NG tube เพื่อลดการอาเจียน ดูแลให้สารน้ำทางหลอดเลือด เพื่อทดแทนน้ำที่สูญเสียไปและการเตรียมพร้อมสำหรับการรักษาโดยการผ่าตัด"
+            },
+            {
+                id: 38,
+                text: "เด็กอายุ 2 ปี เป็น Hirschsprung's disease หลังผ่าตัดแก้ไขแล้ว ควรแนะนำวิธีฝึกให้เด็กบริหารกล้ามเนื้อที่ควบคุมการขับถ่ายอุจจาระโดยวิธีใด",
+                choices: [
+                    { id: 1, text: "ขมิบก้น" },
+                    { id: 2, text: "แขม่วหน้าท้อง" },
+                    { id: 3, text: "เกร็งกล้ามเนื้อหน้าท้อง" },
+                    { id: 4, text: "หนีบลูกเทนนิสไว้ระหว่างขาทั้ง 2 ข้าง" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>หนีบลูกเทนนิสไว้ระหว่างขาทั้ง 2 ข้าง<br><br>เหตุผล: การฝึกกล้ามเนื้อที่ใช้ควบคุมการขับถ่ายอุจจาระและกล้ามเนื้อข้างเคียงโดยวิธี การว่ายน้ำ การวิ่ง ขมิบก้น แขม่วหน้าท้อง เกร็งกล้ามเนื้อหน้าท้อง หนีบลูกเทนนิสไว้ระหว่างขาทั้ง 2 ข้าง จากโจทย์เด็กอายุ 2 ปี ที่สามารถทำได้คือหนีบลูกเทนนิสไว้ระหว่างขาทั้ง 2 ข้าง"
+            },
+            {
+                id: 39,
+                text: "เด็กอายุ 2 ปี มาด้วยไข้ T = 38.1 C หายใจหอบ หน้าอกบุ๋ม ไอเสียงก้อง มี Inspiratory stridor ข้อวินิจฉัย การพยาบาลที่สำคัญที่สุดคือข้อใด",
+                choices: [
+                    { id: 1, text: "เสี่ยงต่อภาวะชักจากไข้สูง" },
+                    { id: 2, text: "เสี่ยงต่อการขาดสารน้ำจากไข้" },
+                    { id: 3, text: "เสี่ยงต่อภาวะพร่องออกซิเจน" },
+                    { id: 4, text: "ไม่สุขสบายจากการหายใจลำบาก" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>เสี่ยงต่อภาวะพร่องออกซิเจน<br><br>เหตุผล: เนื่องจาก เด็กมีลักษณะอาการของกลุ่มอาการ Croup คือ มีไอเสียงก้อง เสียงแหบ หายใจมีเสียงฮืด (Stridor) เกิดจากการอักเสบ บวม บริเวณหลอดลม และกล่องเสียง ซึ่งอาจทำให้เกิดการอุดกั้นทางเดินหายใจเฉียบพลัน จึงมีความเสี่ยงต่อการเกิดภาวะพร่องออกซิเจนมากที่สุด"
+            },
+            {
+                id: 40,
+                text: "เด็กอายุ 1 ปี มา รพ. ด้วยมีไข้สูง มีเสมหะมาก ฟังปอดมีเสียง crepitation หายใจเหนื่อยหอบ มี intercostal retraction V/S; T=38.5 C, PR=110 bpm, RR=52 bpm, BP=90/50 mmHg. การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    { id: 1, text: "ดูดเสมหะ" },
+                    { id: 2, text: "ให้ออกซิเจน" },
+                    { id: 3, text: "ให้นอนศีรษะสูง" },
+                    { id: 4, text: "พ่นยาขยายหลอดลม" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ดูดเสมหะ<br><br>เหตุผล: จากโจทย์ เด็กมีเสมหะมาก ต้องทำทางเดินหายใจให้โล่งก่อน เป็นอันดับแรกจึงดูดเสมหะ"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-purple-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-orange-500 text-white font-bold hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-purple-600 text-white font-bold hover:bg-purple-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-purple-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
